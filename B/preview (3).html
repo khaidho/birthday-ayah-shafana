@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Suamiku Arif Rahmansyah ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffe4ec, #ffc1cc);
+  color: #d6336c;
+}
+
+#opening {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+  color: white;
+  font-size: 28px;
+}
+
+.hidden { display: none; }
+
+h1 { color: #ff4d88; }
+h2 { color: #ff66a3; }
+
+/* FOTO */
+.slider img {
+  width: 240px;
+  border-radius: 20px;
+  margin: 20px;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+/* VIDEO */
+.video {
+  width: 260px;
+  border-radius: 20px;
+  margin: 20px;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+/* GAME */
+#game {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: #fff0f5;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+.love {
+  position: absolute;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* CAKE */
+.cake {
+  margin: 20px auto;
+  width: 120px;
+  height: 140px;
+  position: relative;
+}
+
+.cake-body {
+  width: 120px;
+  height: 90px;
+  background: #ff85a2;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+}
+
+#flame {
+  position: absolute;
+  top: -25px;
+  left: 50px;
+  font-size: 26px;
+  animation: flicker 0.3s infinite;
+}
+
+@keyframes flicker {
+  0% {opacity: 1;}
+  50% {opacity: 0.6;}
+  100% {opacity: 1;}
+}
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d88;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+button:hover {
+  background: #ff1a75;
+  transform: scale(1.05);
+}
+
+/* LETTER */
+.letter {
+  margin: 30px;
+  font-size: 18px;
+  background: #fff0f5;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1.5s;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.highlight {
+  color: #ff1a75;
+  font-weight: bold;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: 0;
+  font-size: 22px;
+  animation: fall 3s linear;
+}
+
+@keyframes fall {
+  to {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<section id="opening">
+  <h1 id="typing"></h1>
+</section>
+
+<section id="main" class="hidden">
+
+<h1>🎉 Happy Birthday Suamiku Arif Rahmansyah ❤️</h1>
+
+<div class="slider">
+  <img id="slide" src="foto1.jpg">
+</div>
+
+<!-- VIDEO -->
+<h2>Kenangan Kita 🎥</h2>
+<video controls class="video">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<h2>Kumpulkan Cintaku💕</h2>
+<p>Score: <span id="score">0</span></p>
+<div id="game"></div>
+
+<h2>Tiup Lilin 🎂</h2>
+<div class="cake">
+  <div id="flame">🔥</div>
+  <div class="cake-body"></div>
+</div>
+<button onclick="blow()">Tiup Lilin</button>
+
+<div class="letter" id="letter">
+  <p id="letterText"></p>
+</div>
+
+<button onclick="surprise()">Klik Kejutan 🎁</button>
+
+<p id="endMsg"></p>
+
+</section>
+
+<script>
+let text = "Untuk Suamiku Tercinta, Arif Rahmansyah ❤️";
+let i = 0;
+
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 80);
+  } else {
+    setTimeout(() => {
+      document.getElementById("opening").style.display = "none";
+      document.getElementById("main").classList.remove("hidden");
+    }, 1000);
+  }
+}
+typing();
+
+let images = ["foto1.JPEG", "foto2.JPEG", "foto3.JPEG"];
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  document.getElementById("slide").src = images[index];
+}, 2000);
+
+let score = 0;
+
+function spawnLove() {
+  let love = document.createElement("div");
+  love.classList.add("love");
+  love.innerHTML = "❤️";
+  love.style.left = Math.random() * 90 + "%";
+  love.style.top = "0px";
+
+  love.onclick = () => {
+    score++;
+    document.getElementById("score").innerText = score;
+    love.remove();
+  };
+
+  document.getElementById("game").appendChild(love);
+
+  let fall = setInterval(() => {
+    let top = parseInt(love.style.top);
+    love.style.top = top + 5 + "px";
+    if (top > 180) {
+      love.remove();
+      clearInterval(fall);
+    }
+  }, 50);
+}
+setInterval(spawnLove, 800);
+
+function blow() {
+  document.getElementById("flame").style.display = "none";
+  alert("Yeeay! Selamat ulang tahun Ayah 🎉❤️");
+}
+
+const message = `Dear Suamiku, Arif Rahmanyah ❤️
+
+Selamat hari lahir, suamiku tercinta.
+Seseorang dengan kebaikan yang mungkin tak banyak orang tahu.
+
+Terima kasih sudah berperan menjadi apapun dan siapapun dalam keluarga kecil kita.
+Terima kasih sudah tetap kuat, tetap bertahan, dan selalu berusaha memberikan yang terbaik untuk kita.
+
+Maaf jika aku belum bisa menjadi wanita dambaanmu,
+sabar ku masih jauh dalam melayanimu,
+dan pengorbananku mungkin belum seberapa untuk memudahkan jalanmu.
+
+Namun ketahuilah, di balik beratnya beban yang kamu pikul,
+ada diamku yang penuh doa di setiap sujudku,
+di atas sajadahku, dan di setiap langkah aktivitasku.
+
+Semoga setiap lelahmu menjadi lillah,
+setiap peluhmu menjadi pahala yang tak terhingga.
+
+Tetaplah merendah serendah-rendahnya,
+dan jangan meninggi, karena kita bukan langit.
+Seperti air yang tak perlu berisik untuk menunjukkan aksinya,
+namun selalu mengalir dan memberi manfaat.
+
+Teruslah menjadi pribadi yang menebarkan kebaikan
+di sisa usia yang penuh berkah dan makna.
+
+Aku bangga memilikimu, Panjang umur dan sehat selalu sahabat sesurgaku, Aamiin 💖
+
+I LOVE YOU ALWAYS ❤️`;
+
+let j = 0;
+
+function typeLetter() {
+  const el = document.getElementById("letterText");
+  if (j < message.length) {
+    el.innerHTML += message.charAt(j);
+    j++;
+    setTimeout(typeLetter, 25);
+  }
+}
+
+setTimeout(() => {
+  document.getElementById("letter").classList.add("show");
+  typeLetter();
+}, 2000);
+
+function surprise() {
+  for (let i = 0; i < 50; i++) {
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.innerHTML = "🎉";
+    confetti.style.left = Math.random() * 100 + "%";
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+
+  document.getElementById("endMsg").innerText =
+    "I LOVE YOU FOREVER AYAH ARIF RAHMANSYAH ❤️";
+}
+</script>
+
+</body>
+</html>
